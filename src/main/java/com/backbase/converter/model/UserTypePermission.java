@@ -1,7 +1,7 @@
 package com.backbase.converter.model;
 
 /**
- * Model đại diện cho quyền của một User Type cụ thể
+ * Model representing permissions for a specific User Type
  */
 public class UserTypePermission {
     private String userType;
@@ -10,6 +10,9 @@ public class UserTypePermission {
     private Boolean authorise;
     private Boolean employee;
     private Boolean admin;
+    private String businessFunctionName;
+    private String functionId;
+    private String privilegeName;
 
     public UserTypePermission() {
     }
@@ -64,6 +67,30 @@ public class UserTypePermission {
 
     public void setAdmin(Boolean admin) {
         this.admin = admin;
+    }
+
+    public String getBusinessFunctionName() {
+        return businessFunctionName;
+    }
+
+    public void setBusinessFunctionName(String businessFunctionName) {
+        this.businessFunctionName = businessFunctionName;
+    }
+
+    public String getFunctionId() {
+        return functionId;
+    }
+
+    public void setFunctionId(String functionId) {
+        this.functionId = functionId;
+    }
+
+    public String getPrivilegeName() {
+        return privilegeName;
+    }
+
+    public void setPrivilegeName(String privilegeName) {
+        this.privilegeName = privilegeName;
     }
 
     @Override

@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Model đại diện cho Privilege (cháu của Resource, con của Business Function)
- * Mỗi Privilege có thể có nhiều PermissionDescription
- * Mỗi PermissionDescription có thể có nhiều UserTypePermission
+ * Model representing Privilege (grandchild of Resource, child of Business Function)
+ * Each Privilege can have multiple PermissionDescriptions
+ * Each PermissionDescription can have multiple UserTypePermissions
  */
 public class Privilege {
     private String privilegeName;

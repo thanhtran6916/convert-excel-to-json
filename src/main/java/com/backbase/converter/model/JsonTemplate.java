@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Model đại diện cho template JSON
+ * Model representing JSON template
  */
 public class JsonTemplate {
     private Map<String, Object> template;

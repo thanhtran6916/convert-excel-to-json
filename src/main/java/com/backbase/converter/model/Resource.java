@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Model đại diện cho Resource (cha)
+ * Model representing Resource (parent)
  */
 public class Resource {
     private String resourceName;

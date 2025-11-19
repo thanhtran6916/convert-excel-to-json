@@ -1,0 +1,461 @@
+[
+  {
+    "name": "Inputter",
+    "description": "Inputter Access",
+    "functionGroups": [
+      {
+        "name": "INPUTTER",
+        "type": "DEFAULT",
+        "functions": [
+          {
+            "name": "Manage Arrangement Alias",
+            "functionId": "1082",
+            "privileges": [
+              {
+                "privilege": "edit"
+              }
+            ]
+          },
+          {
+            "name": "Product Summary",
+            "functionId": "1006",
+            "privileges": [
+              {
+                "privilege": "view"
+              }
+            ]
+          },
+          {
+            "name": "Payment Templates",
+            "functionId": "1071",
+            "privileges": [
+              {
+                "privilege": "view"
+              },
+              {
+                "privilege": "create"
+              },
+              {
+                "privilege": "edit"
+              },
+              {
+                "privilege": "delete"
+              }
+            ]
+          },
+          {
+            "name": "Product Summary Limited View",
+            "functionId": "1085",
+            "privileges": [
+              {
+                "privilege": "view"
+              },
+              {
+                "privilege": "edit"
+              }
+            ]
+          },
+          {
+            "name": "A2A Transfer (Internal Transfers)",
+            "functionId": "1053",
+            "privileges": [
+              {
+                "privilege": "view"
+              },
+              {
+                "privilege": "create"
+              },
+              {
+                "privilege": "edit"
+              },
+              {
+                "privilege": "cancel"
+              },
+              {
+                "privilege": "delete"
+              }
+            ]
+          },
+          {
+            "name": "Manage Statements",
+            "functionId": "1016",
+            "privileges": [
+              {
+                "privilege": "view"
+              }
+            ]
+          },
+          {
+            "name": "Transactions",
+            "functionId": "1003",
+            "privileges": [
+              {
+                "privilege": "view"
+              }
+            ]
+          },
+          {
+            "name": "US Foreign Wire (Internation Transfer)",
+            "functionId": "1018",
+            "privileges": [
+              {
+                "privilege": "view"
+              },
+              {
+                "privilege": "create"
+              },
+              {
+                "privilege": "edit"
+              },
+              {
+                "privilege": "cancel"
+              },
+              {
+                "privilege": "delete"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Authoriser",
+    "description": "Authoriser Access",
+    "functionGroups": [
+      {
+        "name": "AUTHORISER",
+        "type": "DEFAULT",
+        "functions": [
+          {
+            "name": "Manage Arrangement Alias",
+            "functionId": "1082",
+            "privileges": [
+              {
+                "privilege": "edit"
+              }
+            ]
+          },
+          {
+            "name": "Product Summary",
+            "functionId": "1006",
+            "privileges": [
+              {
+                "privilege": "view"
+              }
+            ]
+          },
+          {
+            "name": "Payment Templates",
+            "functionId": "1071",
+            "privileges": [
+              {
+                "privilege": "view"
+              },
+              {
+                "privilege": "create"
+              },
+              {
+                "privilege": "edit"
+              },
+              {
+                "privilege": "delete"
+              }
+            ]
+          },
+          {
+            "name": "Product Summary Limited View",
+            "functionId": "1085",
+            "privileges": [
+              {
+                "privilege": "view"
+              },
+              {
+                "privilege": "edit"
+              }
+            ]
+          },
+          {
+            "name": "A2A Transfer (Internal Transfers)",
+            "functionId": "1053",
+            "privileges": [
+              {
+                "privilege": "view"
+              },
+              {
+                "privilege": "create"
+              },
+              {
+                "privilege": "edit"
+              },
+              {
+                "privilege": "approve"
+              },
+              {
+                "privilege": "cancel"
+              },
+              {
+                "privilege": "delete"
+              }
+            ]
+          },
+          {
+            "name": "Manage Statements",
+            "functionId": "1016",
+            "privileges": [
+              {
+                "privilege": "view"
+              }
+            ]
+          },
+          {
+            "name": "Transactions",
+            "functionId": "1003",
+            "privileges": [
+              {
+                "privilege": "view"
+              }
+            ]
+          },
+          {
+            "name": "US Foreign Wire (Internation Transfer)",
+            "functionId": "1018",
+            "privileges": [
+              {
+                "privilege": "view"
+              },
+              {
+                "privilege": "create"
+              },
+              {
+                "privilege": "edit"
+              },
+              {
+                "privilege": "approve"
+              },
+              {
+                "privilege": "cancel"
+              },
+              {
+                "privilege": "delete"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Viewonly",
+    "description": "Viewonly Access",
+    "functionGroups": [
+      {
+        "name": "VIEWONLY",
+        "type": "DEFAULT",
+        "functions": [
+          {
+            "name": "Manage Arrangement Alias",
+            "functionId": "1082",
+            "privileges": [
+              {
+                "privilege": "edit"
+              }
+            ]
+          },
+          {
+            "name": "Product Summary",
+            "functionId": "1006",
+            "privileges": [
+              {
+                "privilege": "view"
+              }
+            ]
+          },
+          {
+            "name": "Payment Templates",
+            "functionId": "1071",
+            "privileges": [
+              {
+                "privilege": "view"
+              }
+            ]
+          },
+          {
+            "name": "Product Summary Limited View",
+            "functionId": "1085",
+            "privileges": [
+              {
+                "privilege": "view"
+              },
+              {
+                "privilege": "edit"
+              }
+            ]
+          },
+          {
+            "name": "A2A Transfer (Internal Transfers)",
+            "functionId": "1053",
+            "privileges": [
+              {
+                "privilege": "view"
+              }
+            ]
+          },
+          {
+            "name": "Manage Statements",
+            "functionId": "1016",
+            "privileges": [
+              {
+                "privilege": "view"
+              }
+            ]
+          },
+          {
+            "name": "Transactions",
+            "functionId": "1003",
+            "privileges": [
+              {
+                "privilege": "view"
+              }
+            ]
+          },
+          {
+            "name": "US Foreign Wire (Internation Transfer)",
+            "functionId": "1018",
+            "privileges": [
+              {
+                "privilege": "view"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Superuser",
+    "description": "Superuser Access",
+    "functionGroups": [
+      {
+        "name": "SUPERUSER",
+        "type": "DEFAULT",
+        "functions": [
+          {
+            "name": "Manage Arrangement Alias",
+            "functionId": "1082",
+            "privileges": [
+              {
+                "privilege": "edit"
+              }
+            ]
+          },
+          {
+            "name": "Product Summary",
+            "functionId": "1006",
+            "privileges": [
+              {
+                "privilege": "view"
+              }
+            ]
+          },
+          {
+            "name": "Payment Templates",
+            "functionId": "1071",
+            "privileges": [
+              {
+                "privilege": "view"
+              },
+              {
+                "privilege": "create"
+              },
+              {
+                "privilege": "edit"
+              },
+              {
+                "privilege": "delete"
+              }
+            ]
+          },
+          {
+            "name": "Product Summary Limited View",
+            "functionId": "1085",
+            "privileges": [
+              {
+                "privilege": "view"
+              },
+              {
+                "privilege": "edit"
+              }
+            ]
+          },
+          {
+            "name": "A2A Transfer (Internal Transfers)",
+            "functionId": "1053",
+            "privileges": [
+              {
+                "privilege": "view"
+              },
+              {
+                "privilege": "create"
+              },
+              {
+                "privilege": "edit"
+              },
+              {
+                "privilege": "approve"
+              },
+              {
+                "privilege": "cancel"
+              },
+              {
+                "privilege": "delete"
+              }
+            ]
+          },
+          {
+            "name": "Manage Statements",
+            "functionId": "1016",
+            "privileges": [
+              {
+                "privilege": "view"
+              }
+            ]
+          },
+          {
+            "name": "Transactions",
+            "functionId": "1003",
+            "privileges": [
+              {
+                "privilege": "view"
+              }
+            ]
+          },
+          {
+            "name": "US Foreign Wire (Internation Transfer)",
+            "functionId": "1018",
+            "privileges": [
+              {
+                "privilege": "view"
+              },
+              {
+                "privilege": "create"
+              },
+              {
+                "privilege": "edit"
+              },
+              {
+                "privilege": "approve"
+              },
+              {
+                "privilege": "cancel"
+              },
+              {
+                "privilege": "delete"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

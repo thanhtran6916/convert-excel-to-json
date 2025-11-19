@@ -1,148 +1,136 @@
 package com.backbase.converter;
 
-import com.backbase.converter.model.ExcelData;
-import com.backbase.converter.model.JsonTemplate;
 import com.backbase.converter.model.Resource;
-import com.backbase.converter.model.BusinessFunction;
-import com.backbase.converter.model.Privilege;
-import com.backbase.converter.model.PermissionDescription;
 import com.backbase.converter.model.UserTypePermission;
+import com.backbase.converter.model.json.UserTypeTemplate;
 import com.backbase.converter.reader.ExcelReader;
 import com.backbase.converter.transformer.ExcelToJsonTransformer;
 import com.backbase.converter.writer.JsonWriter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.File;
 import java.util.List;
-import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
- * Main class - Tool chuyển đổi Excel sang JSON
+ * Main class - Excel to JSON conversion tool
  */
 public class ExcelToJsonConverter {
     private static final Logger logger = LoggerFactory.getLogger(ExcelToJsonConverter.class);
 
-    private ExcelReader excelReader;
     private ExcelToJsonTransformer transformer;
     private JsonWriter jsonWriter;
 
     public ExcelToJsonConverter() {
-        this.excelReader = new ExcelReader();
         this.transformer = new ExcelToJsonTransformer();
         this.jsonWriter = new JsonWriter(true);
     }
 
-    /**
-     * Chuyển đổi Excel sang JSON với template
-     */
-    public void convertExcelWithTemplate(String excelFilePath, 
-                                        String jsonOutputPath, 
-                                        JsonTemplate template, 
-                                        Map<String, String> mappingConfig) {
-        logger.info("=== Bắt đầu chuyển đổi Excel sang JSON với template ===");
-        
-        // Bước 1: Đọc dữ liệu Excel
-        List<ExcelData> excelDataList = excelReader.readExcel(excelFilePath);
-        
-        // Bước 2: Chuyển đổi sang JSON
-        List<Map<String, Object>> jsonList = transformer.transform(excelDataList, template, mappingConfig);
-        
-        // Bước 3: Ghi JSON vào file
-        jsonWriter.writeJsonArray(jsonList, jsonOutputPath);
-        
-        logger.info("=== Chuyển đổi hoàn tất ===");
-    }
-
-    /**
-     * Chuyển đổi Excel sang JSON mà không cần template
-     */
-    public void convertExcelSimple(String excelFilePath, String jsonOutputPath) {
-        logger.info("=== Bắt đầu chuyển đổi Excel sang JSON (đơn giản) ===");
-        
-        // Bước 1: Đọc dữ liệu Excel
-        List<ExcelData> excelDataList = excelReader.readExcel(excelFilePath);
-        
-        // Bước 2: Chuyển đổi sang JSON (đơn giản)
-        List<Map<String, Object>> jsonList = transformer.transformSimple(excelDataList);
-        
-        // Bước 3: Ghi JSON vào file
-        jsonWriter.writeJsonArray(jsonList, jsonOutputPath);
-        
-        logger.info("=== Chuyển đổi hoàn tất ===");
-    }
-
-    /**
-     * Chuyển đổi Excel sang JSON với template (sử dụng sheet đầu tiên)
-     */
-    public void convertWithTemplate(String excelFilePath,
-                                    String jsonOutputPath,
-                                    JsonTemplate template,
-                                    Map<String, String> mappingConfig) {
-        convertWithTemplate(excelFilePath, jsonOutputPath, template, mappingConfig, 0);
-    }
-
-    /**
-     * Chuyển đổi Excel sang JSON với sheet cụ thể
-     */
-    public void convertWithTemplate(String excelFilePath,
-                                    String jsonOutputPath,
-                                    JsonTemplate template,
-                                    Map<String, String> mappingConfig,
-                                    int sheetIndex) {
-        logger.info("=== Bắt đầu chuyển đổi Excel sang JSON (Sheet {}) ===", sheetIndex);
-        
-        List<ExcelData> excelDataList = excelReader.readExcel(excelFilePath, true, sheetIndex);
-        List<Map<String, Object>> jsonList = transformer.transform(excelDataList, template, mappingConfig);
-        jsonWriter.writeJsonArray(jsonList, jsonOutputPath);
-        
-        logger.info("=== Chuyển đổi hoàn tất ===");
-    }
-
     public static void main(String[] args) {
-        logger.info("Excel to JSON Converter - v1.0");
+        logger.info("Excel to JSON Converter");
 
         ExcelToJsonConverter converter = new ExcelToJsonConverter();
 
-        // ========== Đọc Resources từ Identity Management sheet ==========
         try {
-            logger.info("\n========== EXAMPLE 3: Đọc Resources từ Identity Management ==========");
+            // Determine input and output file paths
+            String inputFilePath;
+            String outputFilePath;
             
-            ExcelReader reader = new ExcelReader();
-            List<Resource> resources = reader.readResourcesFromIdentityManagement(
-                    "src/main/resources/template_reviewed_11.11.25 (1).xlsx"
-            );
-            
-            // In ra kết quả
-            logger.info("Tìm thấy {} Resources", resources.size());
-            for (Resource resource : resources) {
-                logger.info("Resource: {}", resource.getResourceName());
-                for (BusinessFunction bf : resource.getBusinessFunctions()) {
-                    logger.info("  - Business Function: {} (ID: {})", 
-                            bf.getBusinessFunctionName(), bf.getFunctionId());
-                    for (Privilege priv : bf.getPrivileges()) {
-                        logger.info("    + Privilege: {}", priv.getPrivilegeName());
-                        for (PermissionDescription permDesc : priv.getPermissionDescriptions()) {
-                            logger.info("      > Description: {}", permDesc.getDescription());
-                            for (UserTypePermission utp : permDesc.getUserTypePermissions()) {
-                                logger.info("        * UserType: {} - ViewOnly: {}, Input: {}, Authorise: {}, Employee: {}, Admin: {}", 
-                                        utp.getUserType(),
-                                        utp.getViewOnly(),
-                                        utp.getInput(),
-                                        utp.getAuthorise(),
-                                        utp.getEmployee(),
-                                        utp.getAdmin());
-                            }
-                        }
-                    }
-                }
+            if (args.length >= 2) {
+                // Method 1: Use command-line arguments
+                inputFilePath = args[0];
+                outputFilePath = args[1];
+                logger.info("Using command-line arguments");
+                logger.info("Input file: {}", inputFilePath);
+                logger.info("Output file: {}", outputFilePath);
+            } else if (args.length == 1) {
+                // Single argument provided - use it as input, auto-generate output name
+                inputFilePath = args[0];
+                outputFilePath = generateOutputFileName(inputFilePath);
+                logger.info("Input file: {}", inputFilePath);
+                logger.info("Output file: {}", outputFilePath);
+            } else {
+                // Method 2: Auto-detect Excel file in current directory
+                inputFilePath = findExcelFileInCurrentDirectory();
+                outputFilePath = generateOutputFileName(inputFilePath);
+                logger.info("Auto-detected Excel file in current directory");
+                logger.info("Input file: {}", inputFilePath);
+                logger.info("Output file: {}", outputFilePath);
             }
             
-            // Ghi ra file JSON
-            converter.jsonWriter.writeJson(resources, "output/template_reviewed_11.11.25.json");
-            logger.info("Đã ghi Resources vào file: output/template_reviewed_11.11.25.json");
+            logger.info("========== Reading Resources from Identity Management ==========");
+            
+            ExcelReader reader = new ExcelReader();
+            List<Resource> resources = reader.readResourcesFromIdentityManagement(inputFilePath);
+
+            // Get all UserTypePermissions from resources
+            List<UserTypePermission> allPermissions = resources.stream()
+                    .flatMap(resource -> resource.getBusinessFunctions().stream())
+                    .flatMap(bf -> bf.getPrivileges().stream())
+                    .flatMap(privilege -> privilege.getPermissionDescriptions().stream())
+                    .flatMap(pd -> pd.getUserTypePermissions().stream())
+                    .filter(pd -> "Employee".equals(pd.getUserType()))
+                    .collect(Collectors.toList());
+
+            logger.info("Found {} UserTypePermissions", allPermissions.size());
+            
+            // Transform to template format
+            List<UserTypeTemplate> templates = converter.transformer.transformToUserTypeTemplate(allPermissions);
+            
+            // Write to JSON file
+            converter.jsonWriter.writeJson(templates, outputFilePath);
+            logger.info("Successfully wrote templates to file: {}", outputFilePath);
             
         } catch (Exception e) {
-            logger.error("Lỗi trong Example 3: {}", e.getMessage(), e);
+            logger.error("Error when processing Excel to JSON conversion: {}", e.getMessage(), e);
+            System.exit(1);
+        }
+    }
+    
+    /**
+     * Find the first Excel file (.xlsx or .xls) in the current directory
+     * 
+     * @return path to Excel file
+     * @throws RuntimeException if no Excel file found
+     */
+    private static String findExcelFileInCurrentDirectory() {
+        File currentDir = new File(".");
+        File[] files = currentDir.listFiles((dir, name) -> 
+            name.toLowerCase().endsWith(".xlsx") || name.toLowerCase().endsWith(".xls")
+        );
+        
+        if (files == null || files.length == 0) {
+            throw new RuntimeException("No Excel file (.xlsx or .xls) found in current directory");
+        }
+        
+        if (files.length > 1) {
+            logger.warn("Multiple Excel files found. Using: {}", files[0].getName());
+        }
+        
+        return files[0].getPath();
+    }
+    
+    /**
+     * Generate output JSON file name based on input file name
+     * 
+     * @param inputFilePath input Excel file path
+     * @return output JSON file path
+     */
+    private static String generateOutputFileName(String inputFilePath) {
+        File inputFile = new File(inputFilePath);
+        String parentDir = inputFile.getParent();
+        String fileName = inputFile.getName();
+        
+        // Remove file extension and add .json
+        String nameWithoutExt = fileName.replaceFirst("[.][^.]+$", "");
+        String outputFileName = nameWithoutExt + ".json";
+        
+        // If input has parent directory, use same directory for output
+        if (parentDir != null) {
+            return new File(parentDir, outputFileName).getPath();
+        } else {
+            return outputFileName;
         }
     }
 }

@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Class để ghi dữ liệu JSON vào file
+ * Class for writing JSON data to file
  */
 public class JsonWriter {
     private static final Logger logger = LoggerFactory.getLogger(JsonWriter.class);
@@ -31,11 +31,11 @@ public class JsonWriter {
     }
 
     /**
-     * Ghi danh sách JSON objects vào file
+     * Write list of JSON objects to file
      */
     public void writeJsonArray(List<Map<String, Object>> jsonList, String outputFilePath) {
         try {
-            // Tạo folder nếu chưa tồn tại
+            // Create folder if not exists
             File outputFile = new File(outputFilePath);
             File parentDir = outputFile.getParentFile();
             if (parentDir != null && !parentDir.exists()) {
@@ -45,7 +45,7 @@ public class JsonWriter {
             try (FileWriter writer = new FileWriter(outputFilePath)) {
                 String jsonString = gson.toJson(jsonList);
                 writer.write(jsonString);
-                logger.info("Đã ghi {} JSON objects vào file: {}", jsonList.size(), outputFilePath);
+                logger.info("Successfully wrote {} JSON objects to file: {}", jsonList.size(), outputFilePath);
             }
         } catch (IOException e) {
             logger.error("Lỗi khi ghi file JSON: {}", outputFilePath, e);
@@ -54,31 +54,31 @@ public class JsonWriter {
     }
 
     /**
-     * Ghi một JSON object vào file
+     * Write a JSON object to file
      *
-     * @param jsonObject Map đại diện cho JSON object
-     * @param outputFilePath đường dẫn file output
+     * @param jsonObject Map representing JSON object
+     * @param outputFilePath output file path
      */
     public void writeJsonObject(Map<String, Object> jsonObject, String outputFilePath) {
         try (FileWriter writer = new FileWriter(outputFilePath)) {
             String jsonString = gson.toJson(jsonObject);
             writer.write(jsonString);
-            logger.info("Đã ghi JSON object vào file: {}", outputFilePath);
+            logger.info("Successfully wrote JSON object to file: {}", outputFilePath);
         } catch (IOException e) {
-            logger.error("Lỗi khi ghi file JSON: {}", outputFilePath, e);
-            throw new RuntimeException("Không thể ghi file JSON: " + outputFilePath, e);
+            logger.error("Error writing JSON file: {}", outputFilePath, e);
+            throw new RuntimeException("Cannot write JSON file: " + outputFilePath, e);
         }
     }
 
     /**
-     * Ghi bất kỳ object nào vào file JSON (generic method)
+     * Write any object to JSON file (generic method)
      *
-     * @param object Object cần ghi (có thể là List, Map, POJO, etc.)
-     * @param outputFilePath đường dẫn file output
+     * @param object Object to write (can be List, Map, POJO, etc.)
+     * @param outputFilePath output file path
      */
     public void writeJson(Object object, String outputFilePath) {
         try {
-            // Tạo folder nếu chưa tồn tại
+            // Create folder if not exists
             File outputFile = new File(outputFilePath);
             File parentDir = outputFile.getParentFile();
             if (parentDir != null && !parentDir.exists()) {
@@ -88,11 +88,11 @@ public class JsonWriter {
             try (FileWriter writer = new FileWriter(outputFilePath)) {
                 String jsonString = gson.toJson(object);
                 writer.write(jsonString);
-                logger.info("Đã ghi object vào file: {}", outputFilePath);
+                logger.info("Successfully wrote object to file: {}", outputFilePath);
             }
         } catch (IOException e) {
-            logger.error("Lỗi khi ghi file JSON: {}", outputFilePath, e);
-            throw new RuntimeException("Không thể ghi file JSON: " + outputFilePath, e);
+            logger.error("Error writing JSON file: {}", outputFilePath, e);
+            throw new RuntimeException("Cannot write JSON file: " + outputFilePath, e);
         }
     }
 }

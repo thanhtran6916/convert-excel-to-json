@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Model đại diện cho một mô tả quyền cụ thể
- * Một Privilege có thể có nhiều PermissionDescription
- * Mỗi PermissionDescription có description và danh sách UserTypePermission
+ * Model representing a specific permission description
+ * A Privilege can have multiple PermissionDescriptions
+ * Each PermissionDescription has a description and list of UserTypePermissions
  */
 public class PermissionDescription {
     private String description;

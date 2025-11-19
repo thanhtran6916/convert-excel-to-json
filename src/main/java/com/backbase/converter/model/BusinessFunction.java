@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Model đại diện cho Business Function (con của Resource)
+ * Model representing Business Function (child of Resource)
  */
 public class BusinessFunction {
     private String businessFunctionName;
